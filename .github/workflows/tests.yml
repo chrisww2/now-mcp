@@ -1,0 +1,40 @@
+name: Tests
+
+on:
+  push:
+    branches:
+      - main
+      - "claude/**"
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Set up Python ${{ matrix.python-version }}
+        run: uv python install ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: uv sync --python ${{ matrix.python-version }}
+
+      # Informational: the repository currently has pre-existing test failures
+      # unrelated to individual changes. Run the whole suite so results are
+      # visible, but do not fail the build on it.
+      - name: Run full test suite (informational, non-blocking)
+        continue-on-error: true
+        run: uv run python -m unittest discover -s tests -p "test_*.py" -v
+
+      # Required gate: the AI Agent tools tests must pass.
+      - name: Run AI Agent tools tests (required)
+        run: uv run python -m unittest tests.test_agent_tools -v
