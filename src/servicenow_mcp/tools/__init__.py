@@ -113,6 +113,12 @@ from servicenow_mcp.tools.project_tools import (
     update_project,
     list_projects,
 )
+from servicenow_mcp.tools.agent_tools import (
+    create_ai_agent,
+    update_ai_agent,
+    list_ai_agents,
+    get_ai_agent,
+)
 # from servicenow_mcp.tools.problem_tools import create_problem, update_problem
 # from servicenow_mcp.tools.request_tools import create_request, update_request
 
@@ -223,7 +229,13 @@ __all__ = [
     "update_project",
     "list_projects",
 
-    
+    # AI Agent tools
+    "create_ai_agent",
+    "update_ai_agent",
+    "list_ai_agents",
+    "get_ai_agent",
+
+
     # Future tools
     # "create_problem",
     # "update_problem",
