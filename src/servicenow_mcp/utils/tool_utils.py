@@ -337,6 +337,18 @@ from servicenow_mcp.tools.project_tools import (
     update_project as update_project_tool,
     list_projects as list_projects_tool,
 )
+from servicenow_mcp.tools.agent_tools import (
+    CreateAiAgentParams,
+    UpdateAiAgentParams,
+    ListAiAgentsParams,
+    GetAiAgentParams,
+)
+from servicenow_mcp.tools.agent_tools import (
+    create_ai_agent as create_ai_agent_tool,
+    update_ai_agent as update_ai_agent_tool,
+    list_ai_agents as list_ai_agents_tool,
+    get_ai_agent as get_ai_agent_tool,
+)
 
 # Define a type alias for the Pydantic models or dataclasses used for params
 ParamsModel = Type[Any]  # Use Type[Any] for broader compatibility initially
@@ -951,6 +963,36 @@ def get_tool_definitions(
             ListProjectsParams,
             str,  # Expects JSON string
             "List projects from ServiceNow",
+            "json",  # Tool returns list/dict
+        ),
+        # AI Agent Tools
+        "create_ai_agent": (
+            create_ai_agent_tool,
+            CreateAiAgentParams,
+            str,
+            "Create a new AI agent in ServiceNow. Defaults to a greeting agent "
+            "that greets the user with 'Hello' and expects 'Good bye' in reply.",
+            "json_dict",  # Tool returns Pydantic model
+        ),
+        "update_ai_agent": (
+            update_ai_agent_tool,
+            UpdateAiAgentParams,
+            str,
+            "Update an existing AI agent in ServiceNow",
+            "json_dict",  # Tool returns Pydantic model
+        ),
+        "list_ai_agents": (
+            list_ai_agents_tool,
+            ListAiAgentsParams,
+            str,  # Expects JSON string
+            "List AI agents from ServiceNow",
+            "json",  # Tool returns list/dict
+        ),
+        "get_ai_agent": (
+            get_ai_agent_tool,
+            GetAiAgentParams,
+            str,  # Expects JSON string
+            "Get a specific AI agent from ServiceNow by name or sys_id",
             "json",  # Tool returns list/dict
         ),
     }

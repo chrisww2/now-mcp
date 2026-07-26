@@ -130,6 +130,13 @@ agile_management:
   - update_project
   - list_projects
 
+ai_agent_builder:
+  # AI Agent Management
+  - create_ai_agent
+  - update_ai_agent
+  - list_ai_agents
+  - get_ai_agent
+
 system_administrator:
   # User Management
   - create_user
@@ -258,3 +265,8 @@ full:
   - create_project
   - update_project
   - list_projects
+  # AI Agent Management
+  - create_ai_agent
+  - update_ai_agent
+  - list_ai_agents
+  - get_ai_agent

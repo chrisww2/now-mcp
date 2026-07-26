@@ -229,6 +229,15 @@ The default `config/tool_packages.yaml` includes the following role-based packag
 2. **update_project** - Update an existing project in ServiceNow
 3. **list_projects** - List projects from ServiceNow with filtering options
 
+#### AI Agent Management Tools
+
+1. **create_ai_agent** - Create a new AI agent in ServiceNow (`sn_aia_agent`). Defaults to a greeting agent that greets the user with "Hello" and expects "Good bye" in reply.
+2. **update_ai_agent** - Update an existing AI agent in ServiceNow
+3. **list_ai_agents** - List AI agents from ServiceNow with filtering options
+4. **get_ai_agent** - Get a specific AI agent from ServiceNow by name or sys_id
+
+See [docs/ai_agent_management.md](docs/ai_agent_management.md) for details.
+
 #### Workflow Management Tools
 
 1. **list_workflows** - List workflows from ServiceNow
